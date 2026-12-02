@@ -1,0 +1,7 @@
+LIBRARY dinput8
+EXPORTS
+  DirectInput8Create=hp_DirectInput8Create@20 @1
+  DllCanUnloadNow=hp_DllCanUnloadNow@0 @2 PRIVATE
+  DllGetClassObject=hp_DllGetClassObject@12 @3 PRIVATE
+  DllRegisterServer=hp_DllRegisterServer@0 @4 PRIVATE
+  DllUnregisterServer=hp_DllUnregisterServer@0 @5 PRIVATE

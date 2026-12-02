@@ -1,0 +1,78 @@
+name: Bug report
+description: Something doesn't work, crashes or looks wrong. One problem per issue.
+labels: [bug]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: System
+      options:
+        - Steam Deck LCD
+        - Steam Deck OLED
+        - Linux
+        - Windows
+    validations:
+      required: true
+  - type: input
+    id: proton
+    attributes:
+      label: Proton version
+      description: Steam Deck and Linux only. Steam > Need for Speed Hot Pursuit > Properties > Compatibility, e.g. "Proton 9.0-4" or "GE-Proton9-20".
+  - type: input
+    id: device
+    attributes:
+      label: GPU and screen
+      description: One line, e.g. "Steam Deck OLED, HDR on" or "Radeon RX 6700 XT, 144 Hz monitor".
+    validations:
+      required: true
+  - type: input
+    id: settings
+    attributes:
+      label: Settings
+      description: The `fps`, `aa` and `hdr` lines of `hp.conf`, e.g. "fps = 60, aa = taa, hdr = false". Add any other setting you changed that seems related.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Patch version
+      description: The name of the zip you installed, e.g. code-three-1.0.0-20261202-abc1234.zip. The menu's header shows the version too.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: One problem per issue. If you found several, open an issue for each, so each one can be fixed and closed on its own.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen
+      description: Event, track or menu, the settings you changed, and whether it happens every time or only sometimes.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log file
+      description: "Required. `hp-patch.log` is next to `dinput8.dll` in the game folder (Steam > Need for Speed Hot Pursuit > Properties > Installed Files > Browse). The log grows with every start: delete it, start the game, make the problem happen, quit, and send that file. Drag the file here. I can't look into a report without it."
+    validations:
+      required: true
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshot or video
+      description: If you can see the problem.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: I play my own copy of the game; this report has no game files or links to them.
+          required: true
+        - label: I searched the existing issues.
+          required: true
+        - label: This issue is about one problem only.
+          required: true

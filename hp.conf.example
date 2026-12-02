@@ -1,0 +1,151 @@
+# hp.conf, the settings of Code Three. Put it beside NFS11.exe (next to dinput8.dll).
+# "key = value", '#' starts a comment.
+# Every key may be left out; the default is then used.
+
+# Skip the logos, the failing EA login and the NFS World ad at start-up (true | false, default true).
+skip_startup = true
+
+# Anti-aliasing (off | smaa | taa, default off).
+#   smaa: SMAA 1x on the 3D picture before the HUD is drawn (screens without a 3D scene, such as some menus and
+#         loading screens, are filtered whole).
+#   taa:  temporal anti-aliasing (experimental): the 3D scene is drawn with a sub-pixel camera offset that changes
+#         every frame, and the frames are combined before bloom, depth of field and the HUD. Removes shimmer on thin
+#         and distant edges; the picture is a little softer and fast objects can leave short trails.
+aa = off
+
+# With aa = smaa only: quality (low | medium | high | ultra, default high) and edge detection (luma | color,
+# default luma; color also finds edges between colours of the same brightness). Both change at once in the menu.
+smaa_preset = high
+smaa_edges = luma
+
+# The settings menu: F1, or hold the pad's Back (View) for 0.7 s. Changes are saved to this file at once.
+# LB / RB (Page Up / Page Down, Tab): the tabs; X (Delete): the chosen row back to its default; B / Esc: close.
+
+# HDR output (true | false, default false): the brightest parts of the 3D picture go above the normal white on an
+# HDR screen (Steam Deck OLED, an HDR TV or monitor; HDR must be switched on for the display, in Game Mode on the
+# Deck). Needs DXVK (Proton on Linux and the Steam Deck); with Windows' own d3d9 the picture stays SDR. The HUD and
+# menus keep their own, steady white. Switches at once in the menu, which also has an HDR CALIBRATION screen.
+hdr = false
+# true (default): the back buffer is 10-bit from the start, so HDR can be switched on and off while the game runs;
+# with HDR off the picture is the same as without it. false (with hdr = false): the game's own back buffer.
+hdr_ready = true
+# Peak brightness of the display in nits (0 = what the display reports, else 1000).
+hdr_peak = 0
+# The game's normal white in nits (default 240; 200 on a Steam Deck).
+hdr_paper_white = 240
+# White of the HUD and menus in nits (0 = 0.8 x paper white).
+hdr_hud = 0
+# How far the brightest parts reach toward the peak (0 = not at all .. 1 = all the way, default 0.5). The picture
+# up to mid grey stays as it is; the gain grows smoothly above it and levels off at the top, so full white lands
+# at paper white + this share of the room above it (about 600 nits on a Steam Deck OLED at 0.5), colours kept.
+hdr_highlights = 0.5
+# Darker shadows below mid grey (1 = off; 1.05, 1.1, 1.2).
+hdr_shadows = 1
+# Bright frames (a takedown's flash, snow): the frame's mean light at most, in paper whites (default 1 = the
+# SDR picture's full white; 0 = no limit). The highlights are scaled down on such frames. A limit above 1 is cut
+# to what the display reports for a full white frame.
+hdr_frame_limit = 1
+# Frames with something drawn over most of the 3D picture (a takedown camera's flash and vignette, a pause screen):
+# the share of the screen that may differ from the 3D picture with the highlights still in full (default 0.25, more
+# than a race's HUD); they fade out up to 1.6 times that share, and such a frame is shown as the SDR picture at
+# the HUD's white. 1 = never fade.
+hdr_trust = 0.25
+# Test aid: log the frame's measure twice a second to hp-patch.log (the share that differs, trust, the highlights'
+# gain, mean light; default false).
+hdr_log = false
+
+# Anisotropic texture filtering: 1 (off) | 2 | 4 | 8 | 16 (default). Sharper roads and ground at low angles.
+anisotropy = 16
+
+# Detail distance: cars, trees and buildings keep their full detail N times further away (1 = the game's, .. 3).
+lod_distance = 1
+
+# Draw distance: things are drawn N times further away before they disappear (1 = the game's, .. 3); roadside
+# bushes and grass appear up to 2 times further away (their per-frame cap leaves gaps beyond that). Only what the
+# game has loaded can show.
+draw_distance = 1
+
+# Post effects: motion_blur = false keeps the game's motion blur off; vignette 0 (off) .. 1 (the game's darker
+# corners); depth_of_field = false keeps far and near things sharp in the cameras that blur them.
+motion_blur = true
+vignette = 1
+depth_of_field = true
+
+# The player's own engine louder against rivals, cops and world sounds, in dB (0 = the game's mix .. 12): half
+# of it raises the engine, half lowers the others, so the final limiter does not eat it. Music is not changed.
+engine_volume = 0
+
+# A mixer for the game's sound groups that have no slider in its own audio options, in dB each (0 = the game's
+# mix, -24 .. 12; the menu steps from -12 to +6). They work on top of engine_volume and the game's own sliders.
+#   mix_rivals    the other racers and the cops (the game's "Competitor" bus)
+#   mix_dominant  the world sounds the game puts in front of the rest (its "Dominant" bus)
+#   mix_world     traffic, pass-bys, wind and everything else in the world (the "World" bus)
+#   mix_skids     tyre squeal: skids, drifts, braking (the "Skids" bus)
+#   mix_surfaces  road and surface noise (the "Surfaces" bus)
+# The game ducks your engine and the world while rivals, dominant sounds and skids are loud, so turning those
+# down also lets the engine through more, and turning them up hides it more.
+mix_rivals = 0
+mix_dominant = 0
+mix_world = 0
+mix_skids = 0
+mix_surfaces = 0
+
+# Output headroom in dB (0 = the game's output untouched .. 9, default 3). The game's final limiter squares off
+# peaks; with headroom the mix goes into it this much lower and the patch's own output stage adds it back with a
+# soft knee from -3 dBFS that never clips, so loudness stays and loud moments round off instead of crackling.
+# The game's own volume sliders keep working (speech and menu sounds are lowered on top of their slider values).
+audio_headroom = 3
+
+# Frame rate (experimental, next start): 60 (the game's) | 75 | 90 | 120. The game's fixed tick rate is raised; the
+# game simulates and draws at this rate. The screen must run at the same refresh rate (Steam
+# Deck: the refresh rate in the quick access menu, frame limit off). On a slower screen the frames cover 1 and 2
+# ticks in turn and everything that moves shakes (with fps = 90 on a 60 Hz screen: a buzzing picture); the log
+# then says "[fps] uneven motion" and the menu's FRAME RATE row shows what the screen shows.
+fps = 60
+
+# Vsync (true | false, default true; the settings menu switches it while the game runs). false: each frame goes to
+# the screen at once (less delay from the pad to the picture); the game still draws at the frame rate above. On a
+# fixed-rate screen a frame is then skipped or shown twice now and then. Needs DXVK (Steam Deck, Proton, Linux);
+# native Direct3D 9 on Windows keeps vsync on.
+vsync = true
+
+# Audio output channels (0 | 2 | 4 | 6 | 8, default 0 = the game picks the most the sound device accepts).
+# 2: the game mixes stereo itself; try it when the engine or voices are quiet or crackle on stereo speakers,
+# headphones or Linux / Steam Deck.
+audio_channels = 0
+
+# Test aid: log the DirectSound set-up and the output queue every 5 s to hp-patch.log (default false).
+audio_log = false
+
+# With aa = taa only: sharpening after TAA (0 = off .. 1, default 0.1).
+taa_sharpen = 0.1
+
+# TAA jitter: how far each frame is shifted, 1 (full, smoothest) .. 0.25. Less calms edges in motion.
+taa_jitter = 1
+
+# With aa = taa only: texture detail bias while the scene is jittered (-2 .. 0, default 0 = the game's own).
+taa_lod_bias = 0
+
+# With aa = taa only: how much of the raw frame is shown where TAA has no usable last picture (a car that moves
+# against the camera, the strip behind a passing pole, leaves): 0.1 .. 1, default 0.5. 1 shows the raw frame there,
+# which shakes by the jitter; lower mixes in a local average (calmer, a little softer).
+taa_reject = 0.5
+
+# With aa = taa only: the game's motion blur mask kept stable at the outline of vehicles (default true). false: the
+# mask as the game drew it this frame (the outline of the player's car can flicker at speed with motion blur on).
+taa_mask = true
+
+# With aa = taa only: how the frames are mixed. 1 (default): bright pixels weigh less (calmer glints, thin bright
+# lines a little darker), 0: plain mean, 2: mean in linear light (thin bright lines and lights keep their strength).
+taa_luma = 1
+
+# With aa = taa only, experimental (default false): the game's last pass (motion blur, heat haze, depth of field)
+# reads a depth picture without TAA's jitter. Try it if edges of near things against far ones flicker at speed with
+# motion blur on.
+taa_post_depth = false
+
+# With aa = taa only, a test aid (default 0): 1 = show only the reprojected history (a fresh picture every 64 frames,
+# in between the world must stay in place while the camera moves), 2 = jitter without the resolve (the shimmer TAA
+# removes), 3 = red: screen motion, green: history trusted, blue: same-pixel candidate (the player's car), black:
+# off-screen, 4 = the game's motion blur mask (grey; coloured where taa_mask changed it).
+taa_debug = 0

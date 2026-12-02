@@ -1,0 +1,7 @@
+Russo One (RussoOne-Regular.ttf) and Electrolize (Electrolize-Regular.ttf)
+https://github.com/google/fonts, ofl/russoone and ofl/electrolize, as of 2026-12-02
+SIL Open Font License 1.1 (OFL-RussoOne.txt, OFL-Electrolize.txt).
+
+Unmodified files. src/menu.cpp puts both into the DLL as they are (.incbin);
+src/menu_view.cpp draws the settings menu's text from them. The slant of the
+menu's capitals is put on the outlines at run time; the font files are not changed.

@@ -1,0 +1,6 @@
+stb_truetype.h v1.28, Sean Barrett / RAD Game Tools
+https://github.com/nothings/stb, commit 6b5799bae8a1fe3792691ef4b72ae26434c3e799
+MIT or public domain, the user's choice (both texts are at the end of the header); used here under MIT.
+
+Unmodified. src/menu_view.cpp includes it (STBTT_STATIC) and fills the settings
+menu's letters from the two typefaces in third_party/fonts.
